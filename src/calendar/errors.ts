@@ -13,6 +13,7 @@ export const ERROR_STATUS = {
   changedByOthers: 409,
   tooManyAttempts: 429,
   unexpected: 500,
+  demoFull: 503,
 } as const;
 
 export type ErrorCode = keyof typeof ERROR_STATUS;

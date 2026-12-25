@@ -23,7 +23,9 @@ function Content({ demoPassword }: Pick<AppProps, "demoPassword">) {
   const messages = useMessages();
   const calendar = useCalendar();
 
-  if (calendar.snapshot) return <CalendarScreen calendar={calendar} snapshot={calendar.snapshot} />;
+  if (calendar.snapshot) {
+    return <CalendarScreen calendar={calendar} snapshot={calendar.snapshot} isDemo={demoPassword !== null} />;
+  }
   if (calendar.status === "signedOut") return <LoginForm calendar={calendar} demoPassword={demoPassword} />;
   return (
     <main className="login">

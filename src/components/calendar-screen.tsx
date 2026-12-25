@@ -16,9 +16,10 @@ import { useSwipe } from "./use-swipe";
 interface CalendarScreenProps {
   calendar: CalendarState;
   snapshot: CalendarSnapshot;
+  isDemo: boolean;
 }
 
-export function CalendarScreen({ calendar, snapshot }: CalendarScreenProps) {
+export function CalendarScreen({ calendar, snapshot, isDemo }: CalendarScreenProps) {
   const messages = useMessages();
   const [month, setMonth] = useState(() => monthOf(snapshot.today));
   const [selectedDate, setSelectedDate] = useState<DateKey | null>(null);
@@ -54,7 +55,7 @@ export function CalendarScreen({ calendar, snapshot }: CalendarScreenProps) {
             </span>
             <div>
               <h1>Family Orbit</h1>
-              <p>{messages.tagline}</p>
+              <p>{isDemo ? messages.demoTagline : messages.tagline}</p>
             </div>
           </div>
           <MemberPill member={snapshot.account} />

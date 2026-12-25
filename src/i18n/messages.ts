@@ -18,6 +18,7 @@ export interface Translation {
   logout: string;
   language: string;
   demoHint: string;
+  demoTagline: string;
   loading: string;
 
   today: string;

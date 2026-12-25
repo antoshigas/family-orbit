@@ -7,7 +7,8 @@ export const en: Translation = {
   password: "Password",
   logout: "Sign out",
   language: "Language",
-  demoHint: "This is a demo. Sign in as Emma, Noah, Mia or Leo with the password",
+  demoHint: "This is a demo. Everything you enter is deleted after one hour. Sign in as Emma, Noah, Mia or Leo with the password",
+  demoTagline: "Demo: deleted after one hour",
   loading: "Loading",
 
   today: "Today",
@@ -113,6 +114,7 @@ export const en: Translation = {
     notFound: "This event no longer exists.",
     changedByOthers: "Someone else has just changed this event. Please check it and try again.",
     tooManyAttempts: "Too many attempts. Please try again in 15 minutes.",
+    demoFull: "Five people are trying the demo right now. Please come back in a few minutes.",
     unexpected: "That did not work. Please try again.",
   },
 };

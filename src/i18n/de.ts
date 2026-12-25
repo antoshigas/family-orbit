@@ -7,7 +7,8 @@ export const de: Translation = {
   password: "Passwort",
   logout: "Abmelden",
   language: "Sprache",
-  demoHint: "Das ist eine Demo. Melde dich als Emma, Noah, Mia oder Leo an, das Passwort ist",
+  demoHint: "Das ist eine Demo. Alle Eingaben werden nach einer Stunde gelöscht. Melde dich als Emma, Noah, Mia oder Leo an, das Passwort ist",
+  demoTagline: "Demo: wird nach einer Stunde gelöscht",
   loading: "Wird geladen",
 
   today: "Heute",
@@ -113,6 +114,7 @@ export const de: Translation = {
     notFound: "Diesen Termin gibt es nicht mehr.",
     changedByOthers: "Jemand anderes hat diesen Termin gerade geändert. Bitte prüfe ihn und versuche es noch einmal.",
     tooManyAttempts: "Zu viele Versuche. Bitte versuche es in 15 Minuten noch einmal.",
+    demoFull: "Gerade probieren fünf Personen die Demo aus. Bitte versuche es in ein paar Minuten noch einmal.",
     unexpected: "Das hat nicht geklappt. Bitte versuche es noch einmal.",
   },
 };

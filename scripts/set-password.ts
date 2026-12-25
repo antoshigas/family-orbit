@@ -19,7 +19,7 @@ if (password.length < MIN_PASSWORD_LENGTH) {
   process.exit(1);
 }
 
-await new Auth(openStorage(false).store, family).setPassword(member.id, password);
+await new Auth(openStorage().store, family).setPassword(member.id, password);
 console.log("Saved.");
 
 /** Reads a line without showing it on the screen. */

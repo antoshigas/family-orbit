@@ -7,7 +7,7 @@ import { TelegramMessenger } from "@/server/telegram";
 
 export function GET(request: Request) {
   return respond(async () => {
-    const { config, events, storage, today } = await createContext();
+    const { config, events, storage, today } = await createContext(request);
     if (!config.cronSecret || !isSameText(request.headers.get("authorization") ?? "", `Bearer ${config.cronSecret}`)) {
       return new Response(null, { status: 401 });
     }

@@ -10,14 +10,14 @@ export interface MemoryStoreData {
   collections: Record<string, Record<string, string>>;
 }
 
-/** Keeps everything in the process. Used for tests, the demo and, saved to a file, for local development. */
+/** Keeps everything in the process. Used for tests and, saved elsewhere after every change, for the demo and local development. */
 export class MemoryStore implements Store {
   private readonly values: Map<string, ExpiringValue>;
   private readonly collections: Map<string, Map<string, string>>;
 
   constructor(
     data: MemoryStoreData = { values: {}, collections: {} },
-    private readonly onChange: (data: MemoryStoreData) => void = () => {},
+    private readonly onChange: (data: MemoryStoreData) => void | Promise<void> = () => {},
   ) {
     this.values = new Map(Object.entries(data.values));
     this.collections = new Map(
@@ -31,7 +31,7 @@ export class MemoryStore implements Store {
 
   async set(key: string, value: string, ttlSeconds: number) {
     this.values.set(key, { value, expiresAt: Date.now() + ttlSeconds * 1000 });
-    this.changed();
+    await this.changed();
   }
 
   async setIfAbsent(key: string, value: string, ttlSeconds: number) {
@@ -42,7 +42,7 @@ export class MemoryStore implements Store {
 
   async delete(key: string) {
     this.values.delete(key);
-    this.changed();
+    await this.changed();
   }
 
   async increment(key: string, ttlSeconds: number) {
@@ -52,7 +52,7 @@ export class MemoryStore implements Store {
       value: String(count),
       expiresAt: existing?.expiresAt ?? Date.now() + ttlSeconds * 1000,
     });
-    this.changed();
+    await this.changed();
     return count;
   }
 
@@ -66,13 +66,13 @@ export class MemoryStore implements Store {
 
   async write(collection: string, id: string, value: string) {
     this.collection(collection).set(id, value);
-    this.changed();
+    await this.changed();
   }
 
   async replace(collection: string, id: string, expected: string, value: string) {
     if (this.collection(collection).get(id) !== expected) return false;
     this.collection(collection).set(id, value);
-    this.changed();
+    await this.changed();
     return true;
   }
 
@@ -80,7 +80,7 @@ export class MemoryStore implements Store {
     if (this.collection(from).get(id) !== expected) return false;
     this.collection(from).delete(id);
     this.collection(to).set(id, value);
-    this.changed();
+    await this.changed();
     return true;
   }
 
@@ -101,8 +101,8 @@ export class MemoryStore implements Store {
     return created;
   }
 
-  private changed(): void {
-    this.onChange({
+  private async changed(): Promise<void> {
+    await this.onChange({
       values: Object.fromEntries(this.values),
       collections: Object.fromEntries([...this.collections].map(([name, records]) => [name, Object.fromEntries(records)])),
     });

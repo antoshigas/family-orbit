@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { BlobFileStorage, DiskFileStorage, type FileStorage, MemoryFileStorage } from "./file-storage";
+import { BlobFileStorage, DiskFileStorage, type FileStorage } from "./file-storage";
 import { MemoryStore, type MemoryStoreData } from "./memory-store";
 import { RedisStore } from "./redis-store";
 import type { Store } from "./store";
@@ -13,9 +13,7 @@ export interface Storage {
   files: FileStorage;
 }
 
-export function openStorage(isDemo: boolean, env: Record<string, string | undefined> = process.env): Storage {
-  if (isDemo) return { store: new MemoryStore(), files: new MemoryFileStorage() };
-
+export function openStorage(env: Record<string, string | undefined> = process.env): Storage {
   const url = env.UPSTASH_REDIS_REST_URL || env.KV_REST_API_URL;
   const token = env.UPSTASH_REDIS_REST_TOKEN || env.KV_REST_API_TOKEN;
   if (!url || !token) {

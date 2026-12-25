@@ -12,12 +12,14 @@ A shared calendar for one family. Everybody sees what everybody else has planned
 
 ## Try it
 
+**[Open the demo](https://family-orbit-beryl.vercel.app)** or start it on your computer:
+
 ```sh
 npm install
 npm run demo
 ```
 
-Open http://localhost:3000 and sign in as Emma, Noah, Mia or Leo with the password `demo-orbit`. The demo keeps everything in memory and starts afresh with every restart.
+Then open http://localhost:3000. In both cases, sign in as Emma, Noah, Mia or Leo with the password `demo-orbit`. Every visitor gets a calendar of their own, which is deleted after one hour. Five people can use the demo at the same time, and a place becomes free when somebody has been away for five minutes.
 
 ## Use it for your family
 
