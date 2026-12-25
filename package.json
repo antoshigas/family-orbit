@@ -1,0 +1,36 @@
+{
+  "name": "family-orbit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A shared family calendar with a daily Telegram digest",
+  "license": "MIT",
+  "author": "Anton Kurnickij",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "demo": "DEMO_MODE=1 next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "set-password": "node --env-file-if-exists=.env.local --import tsx scripts/set-password.ts"
+  },
+  "dependencies": {
+    "@vercel/blob": "^3.0.1",
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
